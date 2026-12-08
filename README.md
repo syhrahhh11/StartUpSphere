@@ -1,69 +1,181 @@
-# CodeIgniter 4 Application Starter
+# 🚀 StartUpSphere
+### A Web-Based Startup Mentoring Platform
 
-## What is CodeIgniter?
+## 📌 Project Overview
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+StartUpSphere is a web-based startup mentoring platform developed using CodeIgniter 4 and MySQL. The platform aims to connect startup founders with experienced mentors through a centralized system for startup management, mentorship applications, consultation bookings, payment tracking, and feedback management.
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+The system provides different dashboards and functionalities based on three user roles: Admin, Founder, and Mentor.
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## ✨ Key Features
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+### 1. User Authentication
+- User registration and login
+- Role-based authentication
+- Separate dashboards for different user roles
 
-## Installation & updates
+### 2. Admin Dashboard
+- Manage and monitor registered users
+- View startup statistics
+- Monitor startup applications and approval status
+- Track mentor requests and feedback
+- Monitor platform revenue and transactions
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+### 3. Founder Dashboard
+- Manage startup information
+- Submit startup applications
+- Browse available mentors
+- Submit mentorship requests
+- Manage consultations and payments
+- Provide feedback
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+### 4. Mentor Dashboard
+- Manage mentor profiles
+- Set consultation pricing
+- Create consultation packages
+- Accept or reject mentorship requests
+- Manage consultation schedules
+- Provide meeting details
 
-## Setup
+### 5. Mentor Marketplace
+- Browse available mentors
+- View mentor profiles and expertise
+- Explore consultation services
+- Request mentorship
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+### 6. Consultation and Payment Management
+- Manage consultation bookings
+- Schedule consultation meetings
+- Track payment transactions
+- Calculate platform fees and mentor income
 
-## Important Change with index.php
+## 👥 User Roles
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+| Role | Responsibilities |
+|---|---|
+| Admin | Manage users, startups, requests, and platform activities |
+| Founder | Manage startups and request mentorship |
+| Mentor | Manage mentor services and consultations |
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+## 🛠️ Technology Stack
 
-**Please** read the user guide for a better explanation of how CI4 works!
+| Category | Technology |
+|---|---|
+| Backend | PHP |
+| Framework | CodeIgniter 4 |
+| Frontend | HTML, CSS, JavaScript, Bootstrap |
+| Database | MySQL |
+| Local Server | XAMPP |
+| Database Management | phpMyAdmin |
+| Version Control | Git and GitHub |
+| Code Editor | Visual Studio Code |
 
-## Repository Management
+## ⚙️ Installation and Setup
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+### Prerequisites
+- PHP 8.2 or higher
+- Composer
+- MySQL
+- XAMPP
+- Git
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+### Installation Steps
 
-## Server Requirements
+**1. Clone the repository**
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+```bash
+git clone https://github.com/YOUR-USERNAME/StartUpSphere.git
+```
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+**2. Navigate to the project directory**
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+```bash
+cd StartUpSphere
+```
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+**3. Install dependencies**
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+```bash
+composer install
+```
+
+**4. Configure environment**
+
+Copy the `env` file and rename the copy to `.env`.
+
+Configure the database settings in `.env`:
+
+```ini
+database.default.hostname = localhost
+database.default.database = startupsphere
+database.default.username = root
+database.default.password =
+database.default.DBDriver = MySQLi
+database.default.port = 3306
+```
+
+Adjust the database credentials according to your local environment.
+
+**5. Create the database**
+
+Create a MySQL database named:
+
+```text
+startupsphere
+```
+
+Import or execute the database SQL structure required by the application.
+
+**6. Start XAMPP**
+
+Start Apache and MySQL through the XAMPP Control Panel.
+
+**7. Run the application**
+
+```bash
+php spark serve
+```
+
+**8. Open the application**
+
+```text
+http://localhost:8080
+```
+
+## 📸 Application Screenshots
+
+Screenshots of the StartUpSphere application will be added here.
+
+## 📂 Project Structure
+
+```text
+StartUpSphere/
+│
+├── app/
+│   ├── Config/
+│   ├── Controllers/
+│   ├── Models/
+│   └── Views/
+│
+├── public/
+├── tests/
+├── writable/
+├── vendor/
+├── .env
+├── .gitignore
+├── composer.json
+├── spark
+└── README.md
+```
+
+## 🎯 Project Purpose
+
+StartUpSphere aims to provide a digital platform that facilitates connections between startup founders and mentors, supporting startup development through accessible mentorship and consultation services.
+
+## 👩‍💻 Developer
+
+Developed as a web application project using CodeIgniter 4 and MySQL.
+
+---
+
+**StartUpSphere – Connecting Startups with the Right Mentors.**
