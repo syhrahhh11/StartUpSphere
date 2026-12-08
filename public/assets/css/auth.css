@@ -1,0 +1,76 @@
+/* ======================================
+   AUTHENTICATION
+   Uses the shared rainbow theme variables
+   declared in style.css's :root.
+====================================== */
+
+body{
+    background:#f4f7fb;
+    font-family:'Poppins',sans-serif;
+}
+
+.login-left{
+    min-height:100vh;
+    background:var(--gradient-main);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.login-left img{
+    margin-bottom:20px;
+}
+
+.login-card{
+    width:100%;
+    max-width:480px;
+    background:#fff;
+    padding:45px;
+    border-radius:25px;
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+}
+
+.login-card h2{
+    font-weight:700;
+}
+
+.login-card p{
+    color:#6b7280;
+}
+
+.login-card label{
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.login-card .form-control{
+    height:52px;
+    border-radius:12px;
+    border:1px solid #d1d5db;
+}
+
+.login-card .form-control:focus{
+    box-shadow:0 0 0 .15rem rgba(37,99,235,.2);
+    border-color:var(--primary);
+}
+
+.login-card .btn-primary{
+    height:52px;
+    border-radius:12px;
+    background:linear-gradient(135deg, var(--purple), var(--primary));
+    border:none;
+    font-weight:600;
+}
+
+.login-card .btn-primary:hover{
+    transform:translateY(-2px);
+}
+
+.login-card a{
+    text-decoration:none;
+}
+
+.alert{
+    border-radius:12px;
+}

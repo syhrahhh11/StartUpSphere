@@ -1,0 +1,487 @@
+/*=========================================================
+    STARTUPSPHERE — PUBLIC SITE CSS
+    Single shared theme source. All variables here are the
+    canonical rainbow palette used across style.css,
+    dashboard.css and auth.css.
+=========================================================*/
+
+:root{
+
+    --primary:#2563EB;
+    --purple:#7C3AED;
+    --pink:#EC4899;
+    --cyan:#06B6D4;
+    --green:#22C55E;
+    --yellow:#FACC15;
+    --orange:#F97316;
+    --red:#EF4444;
+
+    --dark:#0B102B;
+    --bg:#F8FAFC;
+
+    --glass:rgba(255,255,255,.80);
+    --shadow:0 15px 40px rgba(0,0,0,.08);
+    --radius:24px;
+    --transition:.3s;
+
+    --gradient-main:
+        linear-gradient(135deg, #7C3AED, #2563EB, #06B6D4);
+
+    --gradient-founder:
+        linear-gradient(135deg, #F97316, #EC4899);
+
+    --gradient-mentor:
+        linear-gradient(135deg, #22C55E, #06B6D4);
+
+    --gradient-sidebar:
+        linear-gradient(180deg, #0B102B, #171B4E, #1D225C);
+
+}
+
+body{
+    font-family:'Poppins','Segoe UI',sans-serif;
+    background:var(--bg);
+    margin:0;
+    padding-top:90px; /* fixed .landing-navbar height offset */
+}
+
+/* ============ HERO ============ */
+
+.hero{
+    background:linear-gradient(135deg, var(--dark), var(--primary));
+    color:white;
+    padding:120px 0;
+}
+
+.hero h1{
+    font-weight:700;
+}
+
+/* ============ CARDS ============ */
+
+.card{
+    background:var(--glass);
+    backdrop-filter:blur(18px);
+    border:none;
+    border-radius:28px;
+    box-shadow:0 20px 45px rgba(0,0,0,.10);
+    transition:var(--transition);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* ============ SECTIONS ============ */
+
+.stats{
+    background:#f1f5f9;
+}
+
+.features{
+    background:white;
+}
+
+.cta{
+    background:#e2e8f0;
+}
+
+/* ============ FOOTER ============ */
+
+.footer-section{
+    background-image:url('../images/background/startup1.webp');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    color:white;
+    padding:40px 0;
+    border-top:4px solid;
+    border-image:linear-gradient(90deg,#A78BFA,#F472B6,#FBBF24,#34D399,#38BDF8) 1;
+}
+
+.footer-section h4{
+    color:white;
+    font-weight:700;
+    font-size:28px;
+}
+
+.footer-section hr{
+    border-color:rgba(75,72,112,.12);
+}
+
+.footer-section a{
+    color:#4B4870;
+}
+
+.footer-section a:hover{
+    color:#8B7CF6;
+}
+
+/* ============ BUTTONS ============ */
+
+.btn{
+    border-radius:10px;
+    transition:var(--transition);
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.btn-primary{
+    background:var(--gradient-main);
+    border:none;
+    border-radius:16px;
+    font-weight:600;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 22px rgba(37,99,235,.3);
+}
+
+.btn-gradient{
+    background:var(--gradient-main);
+    color:#fff;
+    border:none;
+    border-radius:14px;
+    padding:10px 24px;
+    font-weight:600;
+}
+
+.btn-gradient:hover{
+    color:#fff;
+    transform:translateY(-2px);
+}
+
+.btn-outline-gradient{
+    background:#fff;
+    border:2px solid var(--purple);
+    color:var(--purple);
+    border-radius:14px;
+    padding:10px 24px;
+    font-weight:600;
+    transition:var(--transition);
+}
+
+.btn-outline-gradient:hover{
+    background:var(--purple);
+    color:#fff;
+}
+
+/* ============ PAGE BANNER / PRICING ============ */
+
+.page-banner{
+    background:linear-gradient(135deg, var(--dark), var(--primary));
+    color:white;
+    padding:100px 0;
+}
+
+.pricing-featured{
+    border:3px solid var(--primary);
+    transform:scale(1.03);
+}
+
+.back-button{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:white;
+    color:var(--dark);
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:var(--transition);
+}
+
+.back-button:hover{
+    background:var(--primary);
+    color:white;
+    transform:translateY(-2px);
+}
+
+/* ============ TABLES ============ */
+
+.table{
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.table thead{
+    background:var(--dark);
+    color:white;
+}
+
+.table-hover tbody tr:hover{
+    background:var(--bg);
+}
+
+/* ============ FOUNDER PAGE ============ */
+
+.founder-page{
+    background-image:url('../images/backgrounds/bg-dashboard.jpg');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    min-height:100vh;
+    margin-top:0;
+    padding-top:20px;
+}
+
+/*=========================================================
+   DASHBOARD SIDEBAR/TOPBAR — shared shell used before login
+   (kept for pages that only load style.css; dashboard.css
+   owns the authenticated-area version)
+=========================================================*/
+
+.dashboard{
+    display:flex;
+}
+
+.sidebar{
+    width:270px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    background:var(--gradient-sidebar);
+    transition:var(--transition);
+    z-index:1000;
+    padding:25px;
+}
+
+.sidebar.hide{
+    left:-270px;
+}
+
+.profile-card{
+    background:linear-gradient(135deg, var(--purple), var(--cyan));
+    border-radius:28px;
+    padding:30px 20px;
+    text-align:center;
+    color:white;
+    margin-bottom:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.profile-card img{
+    width:95px;
+    height:95px;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid white;
+    margin-bottom:15px;
+}
+
+.profile-card h4{
+    margin-bottom:5px;
+    font-size:24px;
+}
+
+.profile-card p{
+    opacity:.9;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:0;
+}
+
+.sidebar li{
+    margin-bottom:12px;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    text-decoration:none;
+    color:white;
+    padding:15px 18px;
+    border-radius:16px;
+    transition:.25s;
+    font-size:18px;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,.12);
+    padding-left:28px;
+}
+
+.logout{
+    position:absolute;
+    bottom:35px;
+    width:82%;
+}
+
+.logout a{
+    justify-content:center;
+    background:var(--red);
+}
+
+.main-content{
+    margin-left:270px;
+    width:100%;
+}
+
+.topbar{
+    height:78px;
+    background:var(--dark);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 35px;
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+#menuToggle{
+    background:none;
+    border:none;
+    color:white;
+    font-size:32px;
+}
+
+.right-menu{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.notification{
+    border:none;
+    background:none;
+    color:white;
+    font-size:28px;
+    position:relative;
+}
+
+.notification span{
+    position:absolute;
+    top:-8px;
+    right:-8px;
+    width:20px;
+    height:20px;
+    background:var(--red);
+    color:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:12px;
+}
+
+.profile-btn{
+    background:none;
+    border:none;
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:17px;
+}
+
+.profile-btn img{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+}
+
+/* DASHBOARD STAT CARDS (shared shell) */
+
+.dashboard-card{
+    border-radius:25px;
+    color:white;
+    padding:30px;
+}
+
+.card-purple{
+    background:linear-gradient(135deg, var(--purple), var(--pink));
+}
+
+.card-blue{
+    background:linear-gradient(135deg, var(--primary), var(--cyan));
+}
+
+.card-green{
+    background:linear-gradient(135deg, var(--green), var(--cyan));
+}
+
+.card-orange{
+    background:linear-gradient(135deg, var(--orange), var(--pink));
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/*=========================================================
+   LANDING NAVBAR
+=========================================================*/
+
+.landing-navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:999;
+    background:linear-gradient(90deg,#F5F3FF,#EFF6FF,#F0FDF4,#FFF7ED,#FDF2F8);
+    box-shadow:0 8px 30px rgba(0,0,0,.08);
+    padding:14px 0;
+    border-bottom:4px solid;
+    border-image:linear-gradient(90deg,#A78BFA,#F472B6,#FBBF24,#34D399,#38BDF8) 1;
+}
+
+.navbar-wrapper{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.landing-logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    font-size:28px;
+    font-weight:700;
+    color:#1e1b2e;
+}
+
+.landing-logo .logo-img{
+    width:48px;
+    height:48px;
+    object-fit:contain;
+}
+
+.landing-menu{
+    display:flex;
+    align-items:center;
+    gap:35px;
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+
+/* Higher specificity than plain "nav a" rules from other
+   stylesheets, so this can't be silently overridden by
+   dashboard.css / auth.css loaded after it. */
+nav.landing-navbar .landing-menu > li > a{
+    text-decoration:none;
+    color:#334155;
+    font-weight:600;
+    transition:var(--transition);
+}
+
+nav.landing-navbar .landing-menu > li:nth-child(1) > a:hover{ color:var(--purple); }
+nav.landing-navbar .landing-menu > li:nth-child(2) > a:hover{ color:var(--pink); }
+nav.landing-navbar .landing-menu > li:nth-child(3) > a:hover{ color:var(--primary); }
+nav.landing-navbar .landing-menu > li:nth-child(4) > a:hover{ color:var(--cyan); }
+nav.landing-navbar .landing-menu > li:nth-child(5) > a:hover{ color:var(--green); }
+
+.landing-right{
+    display:flex;
+    gap:12px;
+}
